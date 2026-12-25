@@ -9,6 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug
+      - run: |
+          if ls *v4*.zip; then
+            unzip -o "$(ls *v4*.zip | head -n1)" -d oyun
+            cd oyun
+          else
+            cd "$(dirname "$(find . -name settings.gradle | head -n1)")"
+          fi
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: SifirHatti-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: SifirHatti-apk, path: '**/app-debug.apk' }
