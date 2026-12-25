@@ -10,8 +10,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: |
-          if ls *v4*.zip; then
-            unzip -o "$(ls *v4*.zip | head -n1)" -d oyun
+          ZIP=$(ls SifirHatti*.zip 2>/dev/null | sort -V | tail -n1)
+          if [ -n "$ZIP" ]; then
+            unzip -o "$ZIP" -d oyun
             cd oyun
           else
             cd "$(dirname "$(find . -name settings.gradle | head -n1)")"
